@@ -62,12 +62,12 @@ p{max-width:70ch;margin:0 0 12px}
 <header class="band">
   <p class="kick">Dawlati · employer search test on QA · 8 December 2026</p>
   <h1>Dawee <span class="v1">v1</span> finds twice the right people, and more of what it shows is right</h1>
-  <p class="lede">We ran 20 real employer searches, in English and Arabic, through the old Discover talent search and through Dawee, and checked every candidate each one returned. The first 10 were used to tune Dawee; the second 10 were chosen fresh, before seeing any results, to check that the gains hold. Dawee found 182 right people to the old search's 93, and 95% of the people it showed were a right fit, against 86%. It matches the old search on clear job titles and finds people where the old search finds nobody: everyday wording, Arabic, and requirements like languages. The trade-off is speed: Dawee takes about 5 seconds, the old search about 2.</p>
+  <p class="lede">We ran 20 real employer searches, in English and Arabic, through the old Discover talent search and through Dawee, and checked every candidate each one returned. The first 10 were used to tune Dawee; the second 10 were chosen fresh, before seeing any results, to check that the gains hold. Dawee found 182 right people to the old search's 93, and 95% of the people it showed were a right fit, against 86%. It matches the old search on clear job titles and finds people where the old search finds nobody: everyday wording, Arabic, and requirements like languages.</p>
   <div class="figs">
     <div class="fg"><b><span class="red">182</span><i> vs 93</i></b><span>right people found across the 20 searches: Dawee vs old search</span></div>
     <div class="fg"><b><span class="red">95%</span><i> vs 86%</i></b><span>of people shown who were a right fit: Dawee (182 of 192) vs old search (93 of 108). First 10: 98% vs 94%. New 10: 91% vs 80%.</span></div>
-    <div class="fg"><b><span class="red">19</span><i> / 20</i></b><span>searches where Dawee found right people (old search: 11 / 20). Dawee won 12, the old search 2, with 6 ties.</span></div>
-    <div class="fg"><b>4.7s<i> vs 2.0s</i></b><span>typical time to results: Dawee vs old search, on searches it had not seen in the last hour</span></div>
+    <div class="fg"><b><span class="red">19</span><i> / 20</i></b><span>searches where Dawee found right people (old search: 11 / 20)</span></div>
+    <div class="fg"><b><span class="red">12</span><i> vs 2</i></b><span>searches won by Dawee vs the old search (6 ties)</span></div>
   </div>
 </header>
 
@@ -116,13 +116,13 @@ p{max-width:70ch;margin:0 0 12px}
   <ol class="next">
     <li><div><h3>Check named skills</h3><p>"Software developer with React", "data analyst with SQL" and "graphic designer who knows Photoshop" return the right job titles, but the skill is not yet checked. Skills named in the request will be checked too.</p></div></li>
     <li><div><h3>Find graduates by study field</h3><p>"Fresh graduate in business administration" found no right person in either search. Dawee will read the degree and graduation year for graduate searches.</p></div></li>
-    <li><div><h3>Make it faster</h3><p>Dawee takes about 5 seconds because an AI reads each shortlisted profile. Showing the exact-title matches first while the AI finishes, and remembering ratings longer, should bring it closer to the old search.</p></div></li>
+    <li><div><h3>Make it faster</h3><p>Dawee takes about 5 seconds today, against about 2 for the old search, because an AI reads each shortlisted profile. Showing the exact-title matches first while the AI finishes, and remembering ratings longer, should bring it closer to the old search.</p></div></li>
     <li><div><h3>Measure again, on real data</h3><p>Re-run these 20 searches after each change, and on UAT, where profiles are complete rather than masked.</p></div></li>
   </ol>
 </section>
 
 <section class="band">
-  <p class="note"><b>How we tested.</b> 8 December 2026, QA environment, one signed-in employer account, 25,313 candidate profiles (masked copies of UAT profiles: real job titles, experience, skills and languages; names and company names hidden). The second 10 searches were written down before either search was run. Each search was run back to back through the old Discover talent search (AI parse plus filter search) and through Dawee v1 (Dawee r22 with AI service revision 70). All 20 searches were run in one sitting. A result counts as a right fit when the person's recorded job title matches the role asked for and they meet any stated years of experience; finance roles other than accounting were not counted for "accountant". Profiles with no recorded job title are not counted as a right fit, even when their skills match. Masked profiles give the AI less to judge, so Dawee's ranking should do better on real data. Times are from request to results. Dawee's rating rules changed just before this run, so every search was rated afresh: these are honest first-time speeds. A repeated search within an hour reuses remembered ratings and is faster.</p>
+  <p class="note"><b>How we tested.</b> 8 December 2026, QA environment, one signed-in employer account, 25,313 candidate profiles (masked copies of UAT profiles: real job titles, experience, skills and languages; names and company names hidden). The second 10 searches were written down before either search was run. Each search was run back to back through the old Discover talent search (AI parse plus filter search) and through Dawee v1 (Dawee r22 with AI service revision 70). All 20 searches were run in one sitting. A result counts as a right fit when the person's recorded job title matches the role asked for and they meet any stated years of experience; finance roles other than accounting were not counted for "accountant". Profiles with no recorded job title are not counted as a right fit, even when their skills match. Masked profiles give the AI less to judge, so Dawee's ranking should do better on real data. Dawee's rating rules changed just before this run, so every search was rated afresh.</p>
 </section>
 
 <script>
@@ -155,7 +155,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const bar=(lab,[r,n],t,col)=>`<div class="bar"><span>${lab}</span><div class="track"><div class="fill" style="width:${n?Math.round(r/12*100):0}%;background:${col}"></div></div><span class="v">${r} / ${n}</span></div>`;
 const win={o:'Old search',d:'Dawee',t:'Tie'};
 const render=L=>L.map((s,i)=>`<div class="row"><span class="n">${i+1}</span>
- <div class="q"><span class="${s.en?'ar':''}">${esc(s.q)}</span>${s.en?`<small>${esc(s.en)}</small>`:''}<small>${esc(s.note)} · ${s.ot.toFixed(1)}s old, ${s.dt.toFixed(1)}s Dawee</small></div>
+ <div class="q"><span class="${s.en?'ar':''}">${esc(s.q)}</span>${s.en?`<small>${esc(s.en)}</small>`:''}<small>${esc(s.note)}</small></div>
  <div class="bars">${bar('Old',s.o,s.ot,'var(--old)')}${bar('Dawee',s.d,s.dt,'var(--red)')}</div>
  <span class="win" style="color:${s.w==='d'?'var(--red)':'var(--ink)'}">${win[s.w]}</span></div>`).join('');
 document.getElementById('board').innerHTML=render(S);
