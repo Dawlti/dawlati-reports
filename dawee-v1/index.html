@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Dawee v1 vs the old search</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a clear, honest test report for a client: finding first, no hype.
+   IDEA: a Swiss timetable board: each search is a row, old vs new side by side.
+   PICTURE: the ten-row comparison board with paired bars, high on the page.
+   COLOUR and TYPE: white, black, one grey, signal red for Dawee; Archivo wide for numbers.
+   LAYOUT: strict left edge, thick top rule, huge hanging figures, then explanation and next steps. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#eee);--mute:light-dark(#6b6b6b,#9a9a9a);--rule:light-dark(#111,#eee);--line:light-dark(#e3e3e3,#2a2a2a);--red:#e4002b;--old:light-dark(#9b9b9b,#6f6f6f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px);max-width:1240px;margin:0 auto}
+header.band{border-top:10px solid var(--rule)}
+.kick{font-size:14px;color:var(--mute);margin:0 0 10px}
+h1{font-stretch:112%;font-weight:800;font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 16px;text-wrap:balance;max-width:20ch}
+h2{font-stretch:112%;font-weight:800;font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 14px;text-wrap:balance}
+h3{font-size:17px;margin:0 0 6px}
+p{max-width:70ch;margin:0 0 12px}
+.lede{font-size:18px;max-width:62ch}
+.v1{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:13px;padding:2px 8px;border-radius:3px;vertical-align:middle;margin-left:6px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0;border-top:3px solid var(--rule);margin-top:28px}
+.fg{padding:16px 16px 18px 0;border-bottom:1px solid var(--line)}
+.fg b{display:block;font-stretch:125%;font-weight:800;font-size:clamp(34px,4.6vw,52px);line-height:1;white-space:nowrap}
+.fg b i{font-style:normal;color:var(--mute);font-weight:600;font-size:.5em}
+.fg>span{font-size:14px;color:var(--mute)}
+.red{color:var(--red)}
+.key{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--mute);margin:6px 0 14px}
+.key i{display:inline-block;width:14px;height:10px;margin-right:6px;vertical-align:baseline}
+.board{border-top:3px solid var(--rule)}
+.row{display:grid;grid-template-columns:2.2em minmax(0,1.1fr) minmax(0,1fr) 3.4em;gap:6px 14px;padding:14px 0;border-bottom:1px solid var(--line);align-items:start}
+.n{font-stretch:125%;font-weight:800;font-size:26px;line-height:1}
+.q{font-weight:600}
+.q small{display:block;font-weight:400;color:var(--mute);font-size:14px;margin-top:2px}
+.bars{display:grid;gap:5px;font-size:13px}
+.bar{display:grid;grid-template-columns:4.4em minmax(0,1fr) 3.2em;align-items:center;gap:8px}
+.track{height:12px;background:var(--line);position:relative}
+.fill{position:absolute;inset:0 auto 0 0}
+.bar .v{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.win{font-weight:700;font-size:13px;text-align:right;white-space:nowrap}
+.ar{direction:rtl;unicode-bidi:isolate}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px}
+.how{border-top:3px solid var(--rule);padding-top:14px}
+.how ol{margin:0;padding-left:1.2em}.how li{margin:0 0 8px}
+.tag{font-size:13px;color:var(--mute)}
+.next{counter-reset:s;list-style:none;padding:0;margin:0;border-top:3px solid var(--rule)}
+.next li{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.next li::before{counter-increment:s;content:counter(s);font-stretch:125%;font-weight:800;font-size:26px;line-height:1}
+.note{font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:600px){.row{grid-template-columns:2em minmax(0,1fr)}.row .bars,.row .win{grid-column:2}.win{text-align:left}}
+@media(prefers-reduced-motion:no-preference){.fill{transition:width .6s ease}}
+</style>
+</head>
+<body>
+<header class="band">
+  <p class="kick">Dawlati · employer search test on QA · 8 December 2026</p>
+  <h1>Dawee <span class="v1">v1</span> finds twice the right people, and more of what it shows is right</h1>
+  <p class="lede">We ran 20 real employer searches, in English and Arabic, through the old Discover talent search and through Dawee, and checked every candidate each one returned. The first 10 were used to tune Dawee; the second 10 were chosen fresh, before seeing any results, to check that the gains hold. Dawee found 182 right people to the old search's 93, and 95% of the people it showed were a right fit, against 86%. It matches the old search on clear job titles and finds people where the old search finds nobody: everyday wording, Arabic, and requirements like languages. The trade-off is speed: Dawee takes about 5 seconds, the old search about 2.</p>
+  <div class="figs">
+    <div class="fg"><b><span class="red">182</span><i> vs 93</i></b><span>right people found across the 20 searches: Dawee vs old search</span></div>
+    <div class="fg"><b><span class="red">95%</span><i> vs 86%</i></b><span>of people shown who were a right fit: Dawee (182 of 192) vs old search (93 of 108). First 10: 98% vs 94%. New 10: 91% vs 80%.</span></div>
+    <div class="fg"><b><span class="red">19</span><i> / 20</i></b><span>searches where Dawee found right people (old search: 11 / 20). Dawee won 12, the old search 2, with 6 ties.</span></div>
+    <div class="fg"><b>4.7s<i> vs 2.0s</i></b><span>typical time to results: Dawee vs old search, on searches it had not seen in the last hour</span></div>
+  </div>
+</header>
+
+<section class="band" aria-labelledby="board-h">
+  <h2 id="board-h">The first 10 searches, side by side</h2>
+  <p>Each bar is how many of the top results were a genuine fit for the request, out of the number shown (up to 12).</p>
+  <div class="key"><span><i style="background:var(--old)"></i>Old search</span><span><i style="background:var(--red)"></i>Dawee v1</span></div>
+  <div class="board" id="board"></div>
+</section>
+
+<section class="band" aria-labelledby="board2-h">
+  <h2 id="board2-h">10 new searches, chosen before seeing results</h2>
+  <p>These were not used to tune Dawee. Clear job titles hold up: both searches are precise. Dawee also finds people for everyday requests and Arabic requirements where the old search finds nobody. "Fresh graduate in business administration" is the one search where neither found a right person, because neither checks study fields well yet.</p>
+  <div class="board" id="board2"></div>
+</section>
+
+<section class="band" aria-labelledby="how-h">
+  <h2 id="how-h">How each one works</h2>
+  <div class="cols">
+    <div class="how">
+      <h3>The old way: Discover talent filter search</h3>
+      <ol>
+        <li>AI turns the request into fixed catalogue entries: one job title, skills, a city.</li>
+        <li>The search returns everyone whose profile carries those exact entries.</li>
+        <li>Results are sorted by how many entries match. Nobody checks whether the person actually fits.</li>
+      </ol>
+      <p class="tag"><b>Strong when</b> the request is a clear, standard job title. <b>Weak when</b> people describe the role in their own words: one wrong catalogue guess and good people are missed or nothing comes back (for example, "run our social media" became "Run Chart").</p>
+    </div>
+    <div class="how">
+      <h3>The new way: Dawee v1</h3>
+      <ol>
+        <li>Dawee reads the request and keeps the must-haves exact: location, years, language, salary.</li>
+        <li>When the request names a clear job title, Dawee runs the precise title search first and lists those people at the top.</li>
+        <li>At the same time, AI searches by meaning, pulling in up to 48 people. After an exact list it only adds people doing the same job at the same level, and it never shows profiles with no job title: fewer, right people rather than a list padded to 12.</li>
+        <li>A second AI reads each shortlisted person's current job, past jobs, education and skills and rates how well they fit. Only people with a related job or qualification are shown; a matching skill alone is not enough. Each comes with the fact that earned the place.</li>
+        <li>The employer can then refine ("only 10+ years") or ask "why this person?", in English or Arabic.</li>
+      </ol>
+      <p class="tag"><b>Strong when</b> requests are descriptive, unusual or in Arabic, and on clear job titles. <b>Weak today</b>: it is slower than the old search, it does not yet check named skills such as React, SQL or Photoshop, and it cannot yet find fresh graduates by study field.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="next-h">
+  <h2 id="next-h">This is v1. What we improve next</h2>
+  <p>The test points to specific fixes. Each one is small and can be re-measured with this same set of searches.</p>
+  <ol class="next">
+    <li><div><h3>Check named skills</h3><p>"Software developer with React", "data analyst with SQL" and "graphic designer who knows Photoshop" return the right job titles, but the skill is not yet checked. Skills named in the request will be checked too.</p></div></li>
+    <li><div><h3>Find graduates by study field</h3><p>"Fresh graduate in business administration" found no right person in either search. Dawee will read the degree and graduation year for graduate searches.</p></div></li>
+    <li><div><h3>Make it faster</h3><p>Dawee takes about 5 seconds because an AI reads each shortlisted profile. Showing the exact-title matches first while the AI finishes, and remembering ratings longer, should bring it closer to the old search.</p></div></li>
+    <li><div><h3>Measure again, on real data</h3><p>Re-run these 20 searches after each change, and on UAT, where profiles are complete rather than masked.</p></div></li>
+  </ol>
+</section>
+
+<section class="band">
+  <p class="note"><b>How we tested.</b> 8 December 2026, QA environment, one signed-in employer account, 25,313 candidate profiles (masked copies of UAT profiles: real job titles, experience, skills and languages; names and company names hidden). The second 10 searches were written down before either search was run. Each search was run back to back through the old Discover talent search (AI parse plus filter search) and through Dawee v1 (Dawee r22 with AI service revision 70). All 20 searches were run in one sitting. A result counts as a right fit when the person's recorded job title matches the role asked for and they meet any stated years of experience; finance roles other than accounting were not counted for "accountant". Profiles with no recorded job title are not counted as a right fit, even when their skills match. Masked profiles give the AI less to judge, so Dawee's ranking should do better on real data. Times are from request to results. Dawee's rating rules changed just before this run, so every search was rated afresh: these are honest first-time speeds. A repeated search within an hour reuses remembered ratings and is faster.</p>
+</section>
+
+<script>
+{
+const S=[
+ {q:'Accountants in Dubai with 5+ years',o:[11,12],ot:3.1,d:[11,12],dt:13.3,w:'t',note:'Same accountants as the old search'},
+ {q:'Bookkeeper who knows Excel',o:[0,0],ot:2.1,d:[3,3],dt:4.5,w:'d',note:'Old search found nobody; Dawee shows a bookkeeper and 2 accountants'},
+ {q:'Sales executive in Abu Dhabi',o:[12,12],ot:1.9,d:[12,12],dt:4.8,w:'t',note:'Exact title: both precise'},
+ {q:'Someone to run our social media',o:[0,1],ot:1.8,d:[12,12],dt:4.6,w:'d',note:'Old search read it as "Run Chart"; Dawee shows 11 social media managers'},
+ {q:'Software developer with React experience',o:[1,1],ot:2.1,d:[8,8],dt:5.8,w:'d',note:'8 software engineers vs 1 (Dawee does not yet check React)'},
+ {q:'HR officer who speaks Arabic and English',o:[0,0],ot:2.2,d:[12,12],dt:4.3,w:'d',note:'Old search found nobody; Dawee shows 12 HR staff'},
+ {q:'Nurse with ICU experience',o:[3,3],ot:1.6,d:[12,12],dt:5.7,w:'d',note:'12 nurses vs 3'},
+ {q:'Civil engineer with 10+ years experience',o:[6,6],ot:1.8,d:[6,7],dt:4.7,w:'o',note:'Same 6 engineers; Dawee adds a water engineer'},
+ {q:'أبحث عن محاسب في دبي',en:'Looking for an accountant in Dubai',o:[11,12],ot:2.0,d:[12,12],dt:6.3,w:'d',note:'12 accountants; the old search added a research intern'},
+ {q:'موظف خدمة عملاء يتحدث الإنجليزية',en:'Customer service employee who speaks English',o:[0,0],ot:1.6,d:[12,12],dt:5.8,w:'d',note:'Reads "speaks English" and shows 12 customer service staff'},
+];
+const S2=[
+ {q:'Receptionist in Dubai',o:[12,12],ot:1.8,d:[12,12],dt:4.2,w:'t',note:'Exact title: both precise'},
+ {q:'Graphic designer who knows Photoshop',o:[12,12],ot:2.0,d:[12,12],dt:4.3,w:'t',note:'Exact title: both precise (Photoshop not checked by Dawee)'},
+ {q:'Teacher with 3+ years experience',o:[12,12],ot:1.5,d:[12,12],dt:11.0,w:'t',note:'Both show 12 teachers with 3+ years'},
+ {q:'Someone to manage our warehouse',o:[0,0],ot:3.3,d:[2,6],dt:4.1,w:'d',note:'Old search found nobody; Dawee shows logistics and supply chain staff, plus warehouse workers and supervisors'},
+ {q:'Data analyst with SQL',o:[0,0],ot:1.7,d:[12,12],dt:4.1,w:'d',note:'Old search found nobody; 12 data analysts (SQL not yet checked)'},
+ {q:'Marketing manager in Sharjah',o:[6,6],ot:2.5,d:[6,9],dt:4.7,w:'o',note:'Same 6 managers; Dawee adds 3 marketing specialists'},
+ {q:'Fresh graduate in business administration',o:[0,12],ot:2.1,d:[0,1],dt:4.9,w:'t',note:'Neither found a right person: study field not checked yet'},
+ {q:'Chef for a busy restaurant',o:[0,0],ot:1.8,d:[2,2],dt:4.4,w:'d',note:'Old search found nobody; Dawee found 2 sous chefs'},
+ {q:'مندوب مبيعات في الشارقة',en:'Sales representative in Sharjah',o:[7,7],ot:1.7,d:[12,12],dt:5.1,w:'d',note:'Same 7 plus 5 more sales staff'},
+ {q:'سكرتيرة تتحدث العربية والإنجليزية',en:'Secretary who speaks Arabic and English',o:[0,0],ot:2.0,d:[12,12],dt:5.1,w:'d',note:'Old search found nobody; Dawee shows 12 secretaries'},
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bar=(lab,[r,n],t,col)=>`<div class="bar"><span>${lab}</span><div class="track"><div class="fill" style="width:${n?Math.round(r/12*100):0}%;background:${col}"></div></div><span class="v">${r} / ${n}</span></div>`;
+const win={o:'Old search',d:'Dawee',t:'Tie'};
+const render=L=>L.map((s,i)=>`<div class="row"><span class="n">${i+1}</span>
+ <div class="q"><span class="${s.en?'ar':''}">${esc(s.q)}</span>${s.en?`<small>${esc(s.en)}</small>`:''}<small>${esc(s.note)} · ${s.ot.toFixed(1)}s old, ${s.dt.toFixed(1)}s Dawee</small></div>
+ <div class="bars">${bar('Old',s.o,s.ot,'var(--old)')}${bar('Dawee',s.d,s.dt,'var(--red)')}</div>
+ <span class="win" style="color:${s.w==='d'?'var(--red)':'var(--ink)'}">${win[s.w]}</span></div>`).join('');
+document.getElementById('board').innerHTML=render(S);
+document.getElementById('board2').innerHTML=render(S2);
+}
+</script>
+</body>
+</html>
